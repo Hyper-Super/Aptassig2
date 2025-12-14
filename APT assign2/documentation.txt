@@ -1,0 +1,73 @@
+Snake Game — Brief Documentation
+
+Project Overview:
+This Snake Game is a Windows Forms application built using C#. It provides an enhanced and user-friendly version of the classic Snake game, featuring smooth graphics, multiple food types, scoring, leveling, and sound effects. The game emphasizes responsive controls, polished UI, and persistent high score tracking.
+
+1. Design Goals
+
+User-friendly interface: Large game panel with clear grid and smooth animations using a double-buffered panel to reduce flickering.
+
+Responsive controls: Arrow keys for movement, and keyboard shortcuts for pause (P), restart (R), and sound toggle (S).
+
+Visual feedback: Snake head differentiated with a unique color, food types visually distinct, level progress shown via a progress bar.
+
+Customization: Users can change snake and background colors, and select speed presets in the settings dialog.
+
+Persistence: High score is saved in a local application data folder.
+
+2. Game Architecture
+
+Game Loop: A Timer (tmrMain) drives the game, moving the snake, detecting collisions, handling food consumption, and updating the UI every gameSpeed milliseconds.
+
+Snake Representation: A List<Point> stores snake segments. The head is at index 0. Movement is performed by inserting a new head and removing the tail unless food is eaten.
+
+Food System:
+
+Types: Normal (10 pts), Bonus (30 pts), Slow (5 pts, temporarily slows game).
+
+Food spawns at random locations not occupied by the snake.
+
+Collision Handling:
+
+Wall collision: Ends the game when the snake hits a boundary.
+
+Self-collision: Ends the game when the snake touches itself.
+
+3. User Interface
+
+Main Panel (pnlMain): Displays the game grid, snake, and food. Paint events handle smooth drawing with colors, gridlines, and overlays for paused/game over states.
+
+Status Panel (pnlStatus): Displays score, high score, current level, progress bar, food type, and instructions. Includes a sound toggle button.
+
+Controls: Start, Pause, and Settings buttons are placed below the game panel. Settings allow color selection and speed adjustment.
+
+4. Sound & Feedback
+
+Sounds: Eating food and game over triggers sound effects using SoundPlayer. Sound can be toggled on/off.
+
+Visual feedback: The snake head and food types use distinct colors. Game over and pause states are clearly displayed.
+
+5. Leveling & Difficulty
+
+Leveling: Each 50 points increases the level, incrementally speeding up the game to increase difficulty.
+
+Dynamic speed adjustment: Food type “Slow” temporarily reduces speed, and level progression increases speed to keep gameplay challenging.
+
+6. Persistence
+
+High score storage: High score is saved in %AppData%\SnakeGame\highscore.txt, ensuring persistence across sessions.
+
+7. Key Design Choices
+
+Double-buffered panel: Ensures smooth graphics without flickering.
+
+Enum-based food types: Simplifies managing different food effects.
+
+Keyboard shortcuts: Improves user experience and accessibility.
+
+Progressive difficulty: Keeps gameplay engaging over time.
+
+Settings dialog: Provides easy customization for user preferences.
+
+Conclusion:
+This Snake Game balances simplicity and enhanced functionality. Through responsive controls, dynamic visuals, and persistent scoring, it delivers an engaging and customizable user experience suitable for both casual play and demonstration purposes.
